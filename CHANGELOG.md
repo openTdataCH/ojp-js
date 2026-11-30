@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 0.23.7 - 30.11.2026
+- Updates SER
+  - use new `OJP_Types.PlaceContextSchema` for SER - [PR #248](https://github.com/openTdataCH/ojp-js/pull/248)
+
 ## 0.23.6 - 12.11.2026
 - Use latest `ojp-shared-types` - [PR #247](https://github.com/openTdataCH/ojp-js/pull/247)
 
