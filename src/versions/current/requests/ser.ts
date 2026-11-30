@@ -30,12 +30,12 @@ export class StopEventRequest extends SharedStopEventRequest <{ fetchResponse: S
    */
   public payload: OJP_Types.StopEventRequestSchema;
 
-  protected constructor(location: OJP_Types.SER_RequestLocationSchema, params: OJP_Types.SER_RequestParamsSchema | undefined = undefined) {
+  protected constructor(placeContext: OJP_Types.PlaceContextSchema, params: OJP_Types.SER_RequestParamsSchema | undefined = undefined) {
     super();
 
     this.payload = {
       requestTimestamp: RequestHelpers.computeRequestTimestamp(),
-      location: location,
+      location: placeContext,
       params: params,
     }
   }
@@ -46,18 +46,19 @@ export class StopEventRequest extends SharedStopEventRequest <{ fetchResponse: S
    */
   public static Default() {
     const date = new Date();
-    const location: OJP_Types.SER_RequestLocationSchema = {
+    const placeContext: OJP_Types.PlaceContextSchema = {
       placeRef: {
         stopPointRef: '8507000',
         name: {
           text: 'n/a'
         }
       },
+      individualTransportOption: [],
       depArrTime: date.toISOString(),
     };
 
     const requestParams = SharedStopEventRequest.DefaultRequestParams();
-    const request = new StopEventRequest(location, requestParams);
+    const request = new StopEventRequest(placeContext, requestParams);
     
     return request;
   }
@@ -78,19 +79,20 @@ export class StopEventRequest extends SharedStopEventRequest <{ fetchResponse: S
    * @group Initialization
    */
   public static initWithPlaceRefAndDate(placeRefS: string, date: Date = new Date()) {
-    const location: OJP_Types.SER_RequestLocationSchema = {
+    const placeContext: OJP_Types.PlaceContextSchema = {
       placeRef: {
         stopPointRef: placeRefS,
         name: {
           text: 'n/a'
         }
       },
+      individualTransportOption: [],
       depArrTime: date.toISOString(),
     };
 
     const params = SharedStopEventRequest.DefaultRequestParams();
 
-    const request = new StopEventRequest(location, params);
+    const request = new StopEventRequest(placeContext, params);
 
     return request;
   }
