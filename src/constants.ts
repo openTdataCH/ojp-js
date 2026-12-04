@@ -5,7 +5,7 @@ import { XML_Config } from "./types/_all";
  * 
  * @category Core
  */
-export const SDK_VERSION = '0.23.7';
+export const SDK_VERSION = '0.23.8';
 
 const mapNS = {
   'ojp': 'http://www.vdv.de/ojp',
